@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <title>HAZU | Premium Digital Ice Cream</title>
+  </head>
+  <body>
+    <div id="cart-sidebar" class="cart-sidebar glass-panel">
+      <div class="cart-header">
+        <h3>Matrix Cart</h3>
+        <button id="close-cart"><i class="ri-close-line"></i></button>
+      </div>
+      <ul id="cart-items-list">
+        <li class="empty-msg">Cart is empty...</li>
+      </ul>
+      <div class="cart-footer">
+        <div class="cart-total">Total: <span id="cart-total-price">₹0</span></div>
+        <button class="btn checkout-btn">Checkout</button>
+      </div>
+    </div>
+
+    <div id="order-success-modal" class="order-modal">
+      <i class="ri-checkbox-circle-fill"></i>
+      <h2>Order Confirmed!</h2>
+      <p>Your Matrix drops are being synthesized.</p>
+    </div>
+
+    <nav>
+      <div class="nav__header glass-panel">
+        <div class="nav__logo">
+          <a href="#" class="logo">HAZU<span>.</span></a>
+        </div>
+        <div class="nav__menu__btn" id="menu-btn">
+          <i class="ri-menu-3-line"></i>
+        </div>
+      </div>
+      <ul class="nav__links glass-panel" id="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#customizer">The Lab</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+      </ul>
+      <div class="nav__btns">
+        <button class="icon-btn" id="cart-btn" style="position: relative;">
+          <i class="ri-shopping-cart-line"></i>
+          <span id="cart-count" style="position: absolute; top: -5px; right: -10px; background: var(--primary-color); color: var(--white); font-size: 10px; padding: 2px 6px; border-radius: 50%; font-weight: bold; transition: 0.3s;">0</span>
+        </button>
+        <button class="icon-btn"><i class="ri-notification-3-fill"></i></button>
+      </div>
+    </nav>
+
+    <header id="home">
+      <div class="header__image">
+        <img src="assets/header.png" alt="header" />
+      </div>
+      <div class="header__content">
+        <h1>MELT THE <span>MATRIX</span></h1>
+        <p class="section__description">
+          Handcrafted by Usman & Hachu. We blend next-gen cyber aesthetics with pure organic indulgence. Step into the neon realm and taste the future.
+        </p>
+        <div class="header__btn">
+          <a href="#menu" class="btn" style="text-decoration:none; display:inline-block;">Explore Flavors</a>
+        </div>
+        <ul class="socials">
+          <li><a href="#"><i class="ri-facebook-fill"></i></a></li>
+          <li><a href="#"><i class="ri-twitter-fill"></i></a></li>
+          <li><a href="#"><i class="ri-instagram-line"></i></a></li>
+        </ul>
+      </div>
+    </header>
+
+    <section class="section__container popular__container" id="menu">
+      <h2 class="section__header">Premium Drops</h2>
+      <div class="popular__grid">
+        <div class="popular__card">
+          <img src="assets/popular-1.png" alt="popular" />
+          <div class="popular__card__content">
+            <h4>Cyber Berry</h4>
+            <h3>₹450</h3>
+            <button class="btn" onclick="quickAdd('Cyber Berry', 450)" style="width: 100%; padding: 10px; font-size: 0.9rem;">Add to Cart</button>
+          </div>
+        </div>
+        <div class="popular__card">
+          <img src="assets/popular-2.png" alt="popular" />
+          <div class="popular__card__content">
+            <h4>Neon Mint</h4>
+            <h3>₹490</h3>
+            <button class="btn" onclick="quickAdd('Neon Mint', 490)" style="width: 100%; padding: 10px; font-size: 0.9rem;">Add to Cart</button>
+          </div>
+        </div>
+        <div class="popular__card">
+          <img src="assets/popular-3.png" alt="popular" />
+          <div class="popular__card__content">
+            <h4>Dark Matter</h4>
+            <h3>₹390</h3>
+            <button class="btn" onclick="quickAdd('Dark Matter', 390)" style="width: 100%; padding: 10px; font-size: 0.9rem;">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section__container discover__container" id="categories">
+      <h2 class="section__header">The Elite Selection</h2>
+      <p class="section__description">
+        Engineered with digital precision and pure ingredients to deliver an unmatched sensory explosion.
+      </p>
+      <div class="discover__grid">
+        <div class="discover__card">
+          <img src="assets/discover-1.jpg" alt="discover" />
+          <div class="discover__card__content">
+            <h4>Double Chocolate Void</h4>
+            <p class="section__description">
+              A hypnotic blend of 70% dark cocoa and crunchy anti-matter chocolate chips. Rich, deep, and dangerously addictive.
+            </p>
+            <h3>
+              ₹550 <span><s>₹750</s></span>
+            </h3>
+            <div class="discover__card__btn">
+              <button class="btn" onclick="quickAdd('Double Chocolate Void', 550)">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+        <div class="discover__card">
+          <img src="assets/discover-2.jpg" alt="discover" />
+          <div class="discover__card__content">
+            <h4>Strawberry Glitch Bliss</h4>
+            <p class="section__description">
+              A high-voltage fusion of fresh organic strawberries and creamy vanilla clouds. Sweet, tart, and perfectly glitched.
+            </p>
+            <h3>
+              ₹490 <span><s>₹690</s></span>
+            </h3>
+            <div class="discover__card__btn">
+              <button class="btn" onclick="quickAdd('Strawberry Glitch Bliss', 490)">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section__container lab__container" id="customizer">
+      <h2 class="section__header">The <span>HAZU</span> Matrix Lab</h2>
+      <p class="section__description">Engineer your ultimate scoop. Start with an empty bowl and build your reality.</p>
+
+      <div class="lab__grid">
+        <div class="lab__visual glass-panel">
+          <div class="bowl-container">
+            <img src="assets/empty-bowl.png" alt="Bowl" class="bowl-base" />
+            <div id="flavor-layers" class="layer-group"></div>
+            <div id="topping-layers" class="layer-group"></div>
+            <div id="syrup-layer" class="layer-group"></div>
+          </div>
+          
+          <div class="live-bill glass-panel" style="margin-top: 2rem; width: 100%; padding: 1.5rem; background: rgba(0,0,0,0.3);">
+            <h4 style="margin-bottom:1rem; color:var(--primary-color);">Build Summary</h4>
+            <ul id="bill-items" style="list-style:none;"><li class="empty-msg" style="color:#777;">Bowl is empty...</li></ul>
+            <div class="total-section" style="border-top:1px solid rgba(255,255,255,0.1); padding-top:1rem; margin-top:1rem; display:flex; justify-content:space-between; align-items:center;">
+              <p>Total</p>
+              <h3 id="total-price" style="color:var(--primary-color);">₹0</h3>
+            </div>
+            <button class="btn" id="add-to-cart-lab" disabled style="width:100%; margin-top:1rem;">Add Custom to Cart</button>
+          </div>
+        </div>
+
+        <div class="lab__controls glass-panel" style="padding: 2rem;">
+          <div class="control-group" style="margin-bottom:2rem;">
+            <h3 style="color:var(--primary-color); margin-bottom:1rem; font-size:1.1rem;">1. Choose Flavors</h3>
+            <div class="selection-grid" id="flavor-options"></div>
+          </div>
+          <div class="control-group" style="margin-bottom:2rem;">
+            <h3 style="color:var(--primary-color); margin-bottom:1rem; font-size:1.1rem;">2. Add Toppings</h3>
+            <div class="selection-grid scrollable" id="topping-options"></div>
+          </div>
+          <div class="control-group">
+            <h3 style="color:var(--primary-color); margin-bottom:1rem; font-size:1.1rem;">3. Syrups</h3>
+            <div class="selection-grid" id="syrup-options"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="banner">
+      <div class="banner__image"></div>
+      <div class="banner__content">
+        <h2 class="section__header">Redefining the Ice Cream Experience</h2>
+        <p class="section__description">
+          We don't just serve scoops; we craft edible art. Taste the ultimate fusion of luxury, texture, and technology.
+        </p>
+        <div class="banner__flex">
+          <div class="banner__card glass-card"><h4>100% Organic</h4></div>
+          <div class="banner__card glass-card"><h4>3D Textures</h4></div>
+          <div class="banner__card glass-card"><h4>Neon Fast</h4></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section__container subscribe__container" id="contact">
+      <div class="subscribe__content glass-panel">
+        <h2 class="section__header">Enter the HAZU Club</h2>
+        <p class="section__description">
+          Unlock secret flavor drops and VIP discounts. Subscribe to the grid and stay frosty.
+        </p>
+        <form action="/">
+          <input type="text" placeholder="Enter Your Email ID" />
+          <button class="btn">Join Now</button>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      <div class="section__container footer__container">
+        <div class="footer__col">
+          <a href="#" class="logo">HAZU<span>.</span></a>
+        </div>
+        <div class="footer__col">
+          <ul class="footer__links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#customizer">The Lab</a></li>
+            <li><a href="#contact">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <ul class="socials">
+            <li><a href="#"><i class="ri-facebook-fill"></i></a></li>
+            <li><a href="#"><i class="ri-twitter-fill"></i></a></li>
+            <li><a href="#"><i class="ri-instagram-line"></i></a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bar">
+        Copyright © 2026 HAZU Premium Ice Cream. Crafted by Usman & Hachu.
+      </div>
+    </footer>
+
+    <script src="https://unpkg.com/scrollreveal"></script>
+    <script src="main.js"></script>
+  </body>
+</html>
